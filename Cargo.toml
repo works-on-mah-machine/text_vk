@@ -1,0 +1,38 @@
+[package]
+name = "text_vk"
+version = "0.1.0"
+edition = "2021"
+description = "Text VK - Fast, sleek local text and code editor inspired by Sublime Text and Notepad++"
+
+[dependencies]
+eframe = { version = "0.38.0", default-features = false, features = [
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "links",
+    "system_fonts",
+] }
+ropey = "1.6.1"
+syntect = { version = "5.3.0", default-features = false, features = ["default-fancy"] }
+fuzzy-matcher = "0.3.7"
+similar = "2.7"
+encoding_rs = "0.8.35"
+rfd = "0.15"
+arboard = "3.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+regex = "1.11"
+walkdir = "2.5"
+rayon = "1.10"
+sha2 = "0.10"
+sha1 = "0.10"
+md-5 = "0.10"
+base64 = "0.22"
+memmap2 = "0.9"
+memchr = "2.7"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
